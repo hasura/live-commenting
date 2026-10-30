@@ -1,5 +1,13 @@
 # Changelog
 
+## 6.2.2 — unreleased
+
+- Tab accepts the highlighted mention without posting the comment and keeps
+  focus in the editor. Shift+Tab and Tab with no matching participant retain
+  normal focus navigation. Enter selection and submission behavior is unchanged.
+- The browser library changes only; the host/server protocol and persisted
+  annotation schema are unchanged. Rebuild consuming apps to pick up the fix.
+
 ## 6.2.1 — 2026-12-09
 
 - Fix the comment composer placeholder rendering underneath typed text after
