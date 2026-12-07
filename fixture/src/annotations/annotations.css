@@ -519,7 +519,8 @@ body:has(.ca-mode-comment) #artifact-root {
 /* Minimal mention composer: normal system typography, no host inheritance. */
 .ca-composer-input { min-height: 88px; white-space: pre-wrap; overflow-wrap: anywhere; cursor: text; }
 .ca-composer-input p { margin: 0; font: inherit; }
-.ca-composer-input:has(>p:only-child>br:only-child)::before { content: attr(data-placeholder); position:absolute; color:#64748b; pointer-events:none; }
+/* Driven by editor.isEmpty; :has(>p:only-child>br:only-child) ignores text nodes and misfires on hard breaks. */
+.ca-composer-input[data-empty]::before { content: attr(data-placeholder); position:absolute; color:#64748b; pointer-events:none; }
 .ca-composer-input:focus { outline: 2px solid #2563eb; outline-offset: 1px; }
 .ca-mention { display: inline; border-radius: 4px; background: #e0e7ff; color: #3730a3; padding: 1px 3px; font-weight: 500; box-decoration-break: clone; }
 .ca-mention-picker { margin-top: 4px; border: 1px solid #cbd5e1; border-radius: 8px; background: white; max-height: 180px; overflow-y: auto; }

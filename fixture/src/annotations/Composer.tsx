@@ -190,7 +190,9 @@ export function TextComposer({initial,draft,onDraftChange,placeholder='Add a com
         blur:()=>{if(editor)exitSuggestion(editor.view);return false;},
       },
     },
+    onCreate:({editor})=>{editor.view.dom.toggleAttribute('data-empty',editor.isEmpty);},
     onUpdate:({editor})=>{
+      editor.view.dom.toggleAttribute('data-empty',editor.isEmpty);
       const body=fromEditor(editor.getJSON());
       setNonempty(!!bodyText(body).trim());
       setInlineBot(hasBotMention(body));
@@ -198,9 +200,14 @@ export function TextComposer({initial,draft,onDraftChange,placeholder='Add a com
     },
   },[]);
   useEffect(()=>{
+    if(!editor)return;
+    editor.view.dom.toggleAttribute('data-empty',editor.isEmpty);
+  },[editor]);
+  useEffect(()=>{
     if(!editor||!draft)return;
     if(JSON.stringify(fromEditor(editor.getJSON()))!==JSON.stringify(draft.body))
       editor.commands.setContent(toEditor(draft.body),{emitUpdate:false});
+    editor.view.dom.toggleAttribute('data-empty',editor.isEmpty);
     setNonempty(!!bodyText(draft.body).trim());
     setInlineBot(hasBotMention(draft.body));
   },[editor,draft?.body]);
