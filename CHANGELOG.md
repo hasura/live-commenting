@@ -1,12 +1,18 @@
 # Changelog
 
-## 6.2.2 — unreleased
+## 6.2.2 — 2026-12-09
 
 - Tab accepts the highlighted mention without posting the comment and keeps
-  focus in the editor. Shift+Tab and Tab with no matching participant retain
-  normal focus navigation. Enter selection and submission behavior is unchanged.
-- The browser library changes only; the host/server protocol and persisted
-  annotation schema are unchanged. Rebuild consuming apps to pick up the fix.
+  focus in the editor, for new comments, replies and edits.
+- Shift+Tab and Tab with no matching participant retain normal focus navigation.
+  Enter selection and submission, Escape dismissal and IME behavior are unchanged.
+
+### Compatibility and upgrade
+
+Patch release on protocol 7. The host/server contract, SQLite schema, and bot
+instructions are unchanged. Rebuild consuming apps with the updated browser
+library to pick up the fix. No database migration is required; preserve the
+existing persistent data directory and annotation IDs.
 
 ## 6.2.1 — 2026-12-09
 
