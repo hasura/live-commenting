@@ -1,5 +1,18 @@
 # Changelog
 
+## 6.2.1 — 2026-12-09
+
+- Fix the comment composer placeholder rendering underneath typed text after
+  inserting a newline (`Shift+Enter`, mobile `Enter`, or multiline paste).
+  Placeholder visibility is now driven by ProseMirror's `editor.isEmpty` via a
+  `data-empty` attribute instead of a `:has(>p:only-child>br:only-child)` CSS
+  selector.
+
+### Compatibility
+
+Patch release on protocol 7. The host/server contract, SQLite schema, and bot
+instructions are unchanged.
+
 ## 6.2.0 — 2026-10-07
 
 - Authors can edit their own comments in place, with earlier versions available
